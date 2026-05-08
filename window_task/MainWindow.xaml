@@ -1,0 +1,51 @@
+﻿<Window x:Class="window_task.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Fourier Plotter" 
+        Height="700" Width="1000" 
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize">
+
+    <DockPanel>
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="_File">
+                <MenuItem Header="_New" />
+                <MenuItem Header="_Open" />
+                <MenuItem Header="_Save" />
+            </MenuItem>
+            <MenuItem Header="_Exit" Click="Exit_Click" />
+        </Menu>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="8*" />
+                <ColumnDefinition Width="2*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="* " />
+                <RowDefinition Height="120" />
+            </Grid.RowDefinitions>
+
+            <GroupBox Header="Plotter" Grid.Row="0" Grid.Column="0" Margin="5">
+                <Image x:Name="MyImage" Stretch="Uniform" />
+            </GroupBox>
+
+            <GroupBox Header="Circles" Grid.Row="0" Grid.Column="1" Margin="5">
+                <DataGrid x:Name="CirclesGrid" AutoGenerateColumns="True" />
+            </GroupBox>
+
+            <GroupBox Header="Progress" Grid.Row="1" Grid.Column="0" Margin="5">
+                <ProgressBar x:Name="MyProgressBar" Height="30" Margin="10" 
+                             Minimum="0" Maximum="100" VerticalAlignment="Center"/>
+            </GroupBox>
+
+            <GroupBox Header="Actions" Grid.Row="1" Grid.Column="1" Margin="5">
+                <StackPanel VerticalAlignment="Center">
+                    <Button Content="Start" Click="Start_Click" Height="25" Margin="0,2"/>
+                    <Button Content="Pause" Click="Pause_Click" Height="25" Margin="0,2"/>
+                    <Button Content="Reset" Click="Reset_Click" Height="25" Margin="0,2"/>
+                </StackPanel>
+            </GroupBox>
+        </Grid>
+    </DockPanel>
+</Window>
